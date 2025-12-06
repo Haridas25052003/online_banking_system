@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 15px;
+            min-height: 24px;
+            font-weight: 500;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .success { color: #28a745; background: rgba(40, 167, 69, 0.1); }
+        .error { color: #dc3545; background: rgba(220, 53, 69, 0.1); }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 40px 25px;
+            }
+            h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>User Registration</h2>
+
+    <div class="input-group">
+        <input id="name" type="text" placeholder="Full Name" autocomplete="name">
+    </div>
+
+    <div class="input-group">
+        <input id="email" type="email" placeholder="Email" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+        <input id="password" type="password" placeholder="Password" autocomplete="new-password">
+    </div>
+
+    <button onclick="register()">Register</button>
+
+    <p id="msg"></p>
+
+    <div class="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+    </div>
+</div>
+
+<script>
+    function register() {
+        const msgEl = document.getElementById("msg");
+        msgEl.className = "";
+        msgEl.innerText = "Creating account...";
+
+        fetch("http://localhost:9003/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            })
+        })
+        .then(res => res.text())
+        .then(data => {
+            msgEl.innerText = data;
+
+            if (data.toLowerCase().includes("success")) {
+                msgEl.className = "success";
+                setTimeout(() => window.location.href = "login.html", 1000);
+            } else {
+                msgEl.className = "error";
+            }
+        })
+        .catch(err => {
+            msgEl.innerText = "Error: " + err;
+            msgEl.className = "error";
+        });
+    }
+
+    // Submit with Enter key
+    document.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") register();
+    });
+</script>
+
+</body>
+</html>

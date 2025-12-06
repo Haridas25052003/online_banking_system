@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: slideUp 0.9s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px 20px 20px;
+            color: #444;
+        }
+
+        .welcome h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .actions {
+            padding: 20px 40px 50px;
+            display: grid;
+            gap: 18px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            color: white;
+        }
+
+        .btn-deposit {
+            background: linear-gradient(90deg, #28a745, #1e7e34);
+        }
+
+        .btn-withdraw {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+        }
+
+        .btn-history {
+            background: linear-gradient(90deg, #3498db, #2980b9);
+        }
+
+        .btn-logout {
+            background: linear-gradient(90deg, #6c757d, #495057);
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.22);
+        }
+
+        button:active {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 30px; }
+            .header p { font-size: 16px; }
+            .actions { padding: 20px; }
+            button { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="header">
+        <h1>My Bank</h1>
+        <p>Secure Banking Dashboard</p>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome back!</h2>
+        <p>Manage your money with ease</p>
+    </div>
+
+    <div class="actions">
+        <button class="btn-deposit" onclick="goDeposit()">Deposit Money</button>
+        <button class="btn-withdraw" onclick="goWithdraw()">Withdraw Money</button>
+        <button class="btn-history" onclick="goHistory()">View Transaction History</button>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="footer">
+        © 2025 My Bank • All rights reserved
+    </div>
+</div>
+
+<script>
+function goDeposit() {
+    window.location.href = "deposit.html";
+}
+
+function goWithdraw() {
+    window.location.href = "withdraw.html";
+}
+
+function goHistory() {
+    window.location.href = "history.html";
+}
+
+function logout() {
+    if (confirm("Are you sure you want to log out?")) {
+        window.location.href = "login.html";
+    }
+}
+</script>
+
+</body>
+</html>

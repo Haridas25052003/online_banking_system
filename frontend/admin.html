@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Admin Panel - All Users</h2>
+
+<button onclick="loadUsers()">Load Users</button>
+
+<table border="1" id="table" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+</table>
+
+<script>
+
+    function loadUsers(){
+
+fetch("http://localhost:9003/admin/users")   <!-- ✅ real port here -->
+.then(response => {
+
+    if(!response.ok){
+        throw new Error("Server error: " + response.status);
+    }
+
+    return response.json();
+})
+.then(data => {
+    console.log(data);
+    alert("Users loaded — check console");
+})
+.catch(error => {
+    alert("Fetch failed: " + error.message);
+});
+}
+</script>
+
+</body>
+</html>

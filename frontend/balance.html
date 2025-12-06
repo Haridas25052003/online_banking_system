@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Balance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .balance-container {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        .balance-display {
+            background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+            border: 3px solid #e0e7ff;
+            border-radius: 20px;
+            padding: 35px 20px;
+            margin: 30px 0;
+            font-size: 32px;
+            font-weight: 800;
+            color: #333;
+            letter-spacing: 1px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 8px 20px rgba(102, 126, 234, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .balance-display.loading {
+            color: #888;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 20px;
+        }
+
+        .balance-display.success {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .balance-display.error {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 16px 32px;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            color: white;
+            min-width: 180px;
+        }
+
+        .btn-check {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .btn-dashboard {
+            background: linear-gradient(90deg, #17a2b8, #117a8b);
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .balance-container { padding: 50px 30px; }
+            h2 { font-size: 28px; }
+            .balance-display { font-size: 26px; }
+            .actions { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="balance-container">
+    <h2>Check Balance</h2>
+    <p class="subtitle">Your current account balance</p>
+
+    <div id="result" class="balance-display loading">
+        Click the button below to view your balance
+    </div>
+
+    <div class="actions">
+        <button class="btn-check" onclick="checkBalance()">Check Balance</button>
+        <button class="btn-dashboard" onclick="goDashboard()">Back to Dashboard</button>
+    </div>
+
+    <div class="footer">
+        Secured by My Bank • Real-time balance
+    </div>
+</div>
+
+<script>
+const API = "http://localhost:9003";
+const userId = localStorage.getItem("userId");
+const resultEl = document.getElementById("result");
+
+if (!userId) {
+    resultEl.className = "balance-display error";
+    resultEl.innerHTML = "Error: No user logged in.<br>Please log in again.";
+}
+
+function checkBalance() {
+    if (!userId) return;
+
+    resultEl.className = "balance-display loading";
+    resultEl.innerHTML = "Fetching balance...";
+
+    fetch(API + "/balance/" + encodeURIComponent(userId))
+        .then(res => {
+            if (!res.ok) throw new Error("Unable to fetch balance");
+            return res.text();
+        })
+        .then(data => {
+            const balance = parseFloat(data);
+            if (isNaN(balance)) {
+                resultEl.className = "balance-display error";
+                resultEl.innerHTML = "Invalid balance data";
+            } else {
+                resultEl.className = "balance-display success";
+                resultEl.innerHTML = `<strong>$${balance.toFixed(2)}</strong>`;
+            }
+        })
+        .catch(err => {
+            resultEl.className = "balance-display error";
+            resultEl.innerHTML = "Error: " + err.message;
+        });
+}
+
+function goDashboard() {
+    window.location.href = "deposit.html"; // or change to "dashboard.html" if you prefer
+}
+</script>
+
+</body>
+</html>

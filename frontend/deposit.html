@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit Money</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .deposit-container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(90deg, #28a745, #1e7e34);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(40, 167, 69, 0.5);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 15px;
+            min-height: 24px;
+            font-weight: 500;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .success {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .error {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .back-link {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .deposit-container {
+                padding: 40px 25px;
+            }
+            h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="deposit-container">
+    <h2>Deposit Money</h2>
+    <p class="subtitle">Add funds to your account securely</p>
+
+    <div class="input-group">
+        <input id="userId" type="text" placeholder="User ID" autocomplete="off" required>
+    </div>
+
+    <div class="input-group">
+        <input id="amount" type="number" placeholder="Amount (e.g. 1000)" min="0.01" step="0.01" required>
+    </div>
+
+    <button onclick="deposit()">Deposit Now</button>
+
+    <p id="msg"></p>
+
+    <div class="back-link">
+        <a href="dashboard.html">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+function deposit() {
+    const msgEl = document.getElementById("msg");
+    const userId = document.getElementById("userId").value.trim();
+    const amount = document.getElementById("amount").value;
+
+    if (!userId || !amount || amount <= 0) {
+        msgEl.className = "error";
+        msgEl.innerText = "Please enter a valid User ID and amount.";
+        return;
+    }
+
+    msgEl.className = "";
+    msgEl.innerText = "Processing deposit...";
+
+    fetch("http://localhost:9003/deposit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            userId: userId,
+            amount: amount
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        msgEl.innerText = data;
+
+        if (data.toLowerCase().includes("success")) {
+            msgEl.className = "success";
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 1200);
+        } else {
+            msgEl.className = "error";
+        }
+    })
+    .catch(err => {
+        msgEl.innerText = "Network Error: " + err;
+        msgEl.className = "error";
+    });
+}
+
+// Allow Enter key to submit
+document.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") deposit();
+});
+</script>
+
+</body>
+</html>

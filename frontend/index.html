@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking System</title>
+    <style>
+        /* 1. BASE STYLES & COLOR PALETTE */
+        :root {
+            --primary-blue: #007bff; /* Deep primary blue for links/actions */
+            --primary-dark: #0056b3; /* Darker blue for hover/focus */
+            --background-light: #f8f9fa; /* Very light gray page background */
+            --background-white: #ffffff; /* White card/form background */
+            --text-dark: #343a40; /* Dark gray text */
+            --shadow-subtle: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Center content vertically and horizontally */
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* 2. MAIN CONTAINER (The central card) */
+        .container {
+            padding: 40px 60px;
+            background-color: var(--background-white);
+            border-radius: 10px;
+            box-shadow: 0 6px 20px var(--shadow-subtle);
+        }
+
+        /* 3. HEADER STYLES */
+        h1 {
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            font-weight: 300;
+            font-size: 2.5em;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 10px;
+        }
+
+        /* 4. ACTION LINKS (Styled as Buttons) */
+        a {
+            /* Reset link styles */
+            text-decoration: none;
+            display: inline-block;
+            
+            /* Button styling */
+            width: 150px; /* Consistent button width */
+            padding: 12px 15px;
+            margin: 10px 10px; /* Spacing between links */
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        a:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Optional: Highlight Register link for new users */
+        a[href="register.html"] {
+            background-color: var(--primary-dark);
+        }
+        a[href="register.html"]:hover {
+            background-color: #004085;
+        }
+
+    </style>
+    </head>
+<body>
+<div class="container">
+    <h1>Welcome to Banking System</h1>
+
+    <a href="register.html">Register</a><br><br>
+    <a href="login.html">Login</a>
+</div>
+</body>
+</html>
